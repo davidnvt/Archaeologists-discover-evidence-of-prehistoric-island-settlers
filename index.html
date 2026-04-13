@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Prehistoric Island Settlers on Obi | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header span {
+            font-weight: 700;
+            color: #1f5068;
+            font-size: 0.85rem;
+        }
+        .brand-header a {
+            color: #1f5068;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .summary-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        /* Center the main heading inside notes */
+        .notes-main-heading {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin: 10px 0 8px 0;
+            color: #0b3b4f;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS VĂN THẮNG - Academic Hub</span>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook"></i> facebook.com/nvtielts</a>
+        </div>
+        <h1><i class="fas fa-archaeology"></i> Archaeologists discover evidence of prehistoric island settlers</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+        <p>In early April 2019, Dr Ceri Shipton and his colleagues from Australian National University became the first archaeologists to explore Obi, one of many tropical islands in Indonesia's Maluku Utara province. The research team's discoveries suggest that the prehistoric people who lived on Obi were adept on both land and sea, hunting in the dense rainforest, foraging on the seashore, and possibly even voyaging between islands.</p>
+        <p>The excavations were part of a project to learn more about how people first dispersed from mainland Asia, through the Indonesian archipelago and into the prehistoric continent that once connected Australia and New Guinea. The team's earlier research suggested that the northernmost islands in the group, known as the Wallacean islands, including Obi, would have offered the easiest migration route. It also seemed likely that these islands were crucial 'stepping stones' on humans' island-hopping voyages through this region millennia ago. But to support this idea, they needed archaeological evidence for humans living in this remote area in the ancient past. So, they travelled to Obi to look for sites that might reveal evidence of early occupation.</p>
+        <p>Just inland from the village of Kelo on Obi's northern coast, Shipton and his colleagues found two caves containing prehistoric rock shelters that were suitable for excavation. With the permission and help of the local people of Kelo, they dug a small test excavation in each shelter. There they found numerous artefacts, including fragments of axes, some dating to about 14,000 years ago. The earliest axes at Kelo were made using clam shells. Axes made from clam shells from roughly the same time had also previously been found elsewhere in this region, including on the nearby island of Gebe to the northeast. As on Gebe, it is highly likely that Obi's axes were used in the construction of canoes, thus allowing these early peoples to maintain connections between communities on neighbouring islands.</p>
+        <p>The oldest cultural layers from the Kelo site provided the team with the earliest record for human occupation on Obi, dating back around 18,000 years. At this time the climate was drier and colder than today, and the island's dense rainforests would likely have been much less impenetrable than they are now. Sea levels were about 120 metres lower, meaning Obi was a much larger island, encompassing what is today the separate island of Bisa, as well as several other small islands nearby.</p>
+        <p>Roughly 11,700 years ago, as the most recent ice age ended, the climate became significantly warmer and wetter, no doubt making Obi's jungle much thicker. According to the researchers, it is no coincidence that around this time the first axes crafted from stone rather than sea shells appear, likely in response to their heavy-duty use for clearing and modification of the increasingly dense rainforest. While stone takes about twice as long to grind into an axe compared to shell, the harder material keeps its sharp edge for longer.</p>
+        <p>Judging by the bones which the researchers unearthed in the Kelo caves, people living there mainly hunted the Rothschild's cuscus, a possum-like creature that still lives on Obi today. As the forest grew more dense, people probably used axes to clear patches of forest and make hunting easier.</p>
+        <p>Shipton's team's excavation of the shelters at the Kelo site unearthed a volcanic glass substance called obsidian, which must have been brought over from another island, as there is no known source on Obi. It also revealed particular types of beads, similar to those previously found on islands in southern Wallacea. These finds again support the idea that Obi islanders routinely travelled to other islands.</p>
+        <p>The excavations suggest people successfully lived in the two Kelo shelters for about 10,000 years. But then, about 8,000 years ago, both were abandoned. Did the residents leave Obi completely, or move elsewhere on the island? Perhaps the jungle had grown so thick that axes were no longer a match for the dense undergrowth. Perhaps people simply moved to the coast and turned to fishing rather than hunting as a means of survival.</p>
+        <p>Whatever the reason for the departure, there is no evidence for use of the Kelo shelters after this time, until about 1,000 years ago, when they were re-occupied by people who owned pottery, as well as items made out of gold and silver. It seems likely, in view of Obi's location, that this final phase of occupation also saw the Kelo shelters used by people involved in the historic trade in spices between the Maluku islands and the rest of the world.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // Correct answers for Obi passage
+    const correctAnswers = {
+        q1: "FALSE", q2: "FALSE", q3: "TRUE", q4: "NOT GIVEN", q5: "TRUE", q6: "NOT GIVEN", q7: "FALSE",
+        q8: "caves",
+        q9: "stone",
+        q10: "bones",
+        q11: "beads",
+        q12: "pottery",
+        q13: "spices"
+    };
+
+    function isAnswerCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        if (qId.startsWith('q') && qId !== 'q11' && qId !== 'q8' && qId !== 'q9' && qId !== 'q10' && qId !== 'q12' && qId !== 'q13') {
+            // True/False/Not Given comparison
+            return userVal === correctAnswers[qId];
+        } else {
+            // Note completion: one word only, case-insensitive, trimmed
+            const expected = correctAnswers[qId];
+            if (!expected) return false;
+            return userVal.trim().toLowerCase() === expected.toLowerCase();
+        }
+    }
+
+    function getExplanation(questionNum, qId, userVal, correctVal) {
+        const explanations = {
+            1: "Passage line 1: 'became the first archaeologists to explore Obi' → No archaeological research had taken place before Shipton's team. Statement says research had taken place → FALSE.",
+            2: "Passage: 'Axes made from clam shells from roughly the same time had also previously been found elsewhere in this region, including on the nearby island of Gebe' → not the first ever discovered → FALSE.",
+            3: "Paragraph 4: 'Sea levels were about 120 metres lower, meaning Obi was a much larger island, encompassing Bisa and other islands.' Today's Obi is smaller → TRUE.",
+            4: "Passage mentions climate change impacted Obi's jungle, but no comparison with surrounding islands → NOT GIVEN.",
+            5: "Paragraph 5: 'it is no coincidence that around this time the first axes crafted from stone appear, likely in response to ... increasingly dense rainforest' → direct connection → TRUE.",
+            6: "Nowhere does the passage state the team was 'surprised' by evidence of hunting practices → NOT GIVEN.",
+            7: "Paragraph 8 & 9: Shelters abandoned about 8,000 years ago and re-occupied only 1,000 years ago → NOT continuous → FALSE.",
+            8: "Paragraph 3: 'found two caves containing prehistoric rock shelters' → excavations inside 'caves'.",
+            9: "Paragraph 5: 'first axes crafted from stone rather than sea shells appear' → answer 'stone'.",
+            10: "Paragraph 6: 'Judging by the bones which the researchers unearthed' → evidence of diet → 'bones'.",
+            11: "Paragraph 7: 'revealed particular types of beads, similar to those previously found on other islands' → 'beads'.",
+            12: "Last paragraph: 're-occupied by people who owned pottery, as well as items made out of gold and silver' → 'pottery'.",
+            13: "Final sentence: 'involved in the historic trade in spices between the Maluku islands and the rest of the world' → 'spices'."
+        };
+        if (explanations[questionNum]) return explanations[questionNum];
+        return "Refer to the relevant section of the passage.";
+    }
+
+    let userAnswers = {
+        q1:"",q2:"",q3:"",q4:"",q5:"",q6:"",q7:"",
+        q8:"",q9:"",q10:"",q11:"",q12:"",q13:""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // True/False/Not Given (Questions 1-7)
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 1–7</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage 1?<br><br>
+                In boxes <strong>1-7</strong> on your answer sheet, write:<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+        
+        const tfStatements = {
+            1: "Archaeological research had taken place on the island of Obi before the arrival of Ceri Shipton and his colleagues.",
+            2: "At the Kelo sites, the researchers found the first clam shell axes ever to be discovered in the region.",
+            3: "The size of Obi today is less than it was 18,000 years ago.",
+            4: "A change in the climate around 11,700 years ago had a greater impact on Obi than on the surrounding islands.",
+            5: "The researchers believe there is a connection between warmer, wetter weather and a change in the material used to make axes.",
+            6: "Shipton's team were surprised to find evidence of the Obi islanders' hunting practices.",
+            7: "It is thought that the Kelo shelters were occupied continuously until about 1,000 years ago."
+        };
+        
+        for (let i = 1; i <= 7; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Notes completion (Questions 8-13) – with centered main heading
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 8–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br><br>
+                Write your answers in boxes <strong>8-13</strong> on your answer sheet.
+            </div>
+            <div style="font-size:0.75rem; line-height:1.6;">
+                <div class="notes-main-heading"><strong>Archaeological findings on Obi</strong></div>
+                <p>Excavations of rock shelters inside <span class="summary-input"><input type="text" id="note-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span> near the village of Kelo revealed:</p>
+                <ul style="margin-left: 20px; margin-bottom: 12px;">
+                    <li>axes from around 14,000 years ago, probably used to make canoes</li>
+                    <li>axes made out of <span class="summary-input"><input type="text" id="note-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span>, dating from around 11,700 years ago</li>
+                    <li><span class="summary-input"><input type="text" id="note-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span> of an animal: evidence of what ancient islanders ate</li>
+                </ul>
+                <p><strong>Evidence of travel between islands:</strong></p>
+                <ul style="margin-left: 20px; margin-bottom: 12px;">
+                    <li>obsidian: a material that is not found naturally on Obi</li>
+                    <li><span class="summary-input"><input type="text" id="note-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span> which resembled ones found on other islands</li>
+                </ul>
+                <p><strong>It is thought that from 8,000 years ago, Obi islanders:</strong></p>
+                <ul style="margin-left: 20px; margin-bottom: 12px;">
+                    <li>may have switched from hunting to fishing</li>
+                    <li>had <span class="summary-input"><input type="text" id="note-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span> as well as items made out of metal</li>
+                    <li>probably took part in the production and sale of <span class="summary-input"><input type="text" id="note-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span></li>
+                </ul>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tfHtml + notesHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // Bind note inputs 8-13
+            for (let i = 8; i <= 13; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // Bind True/False radio buttons
+            for (let i = 1; i <= 7; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz(); // re-run to show explanations if already submitted
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        for (let i = 1; i <= 13; i++) {
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        
+        // Show explanations for each TF question (1-7)
+        for (let i = 1; i <= 7; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correct = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correct);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal, correct)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Show explanations for notes 8-13
+        let notesExpl = `<strong>📝 Notes (8-13) results:</strong><br>`;
+        for (let i = 8; i <= 13; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const correct = correctAnswers[qid];
+            const ok = isAnswerCorrect(qid, userAnswers[qid]);
+            notesExpl += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: "${correct}")</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal, correct)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        
+        // Disable all interactive inputs and submit button
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"",q2:"",q3:"",q4:"",q5:"",q6:"",q7:"",
+            q8:"",q9:"",q10:"",q11:"",q12:"",q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
